@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>SMI Argentina · Inspección Fotográfica</title>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Pr008Hqk/953b9c32-33e8-4e60-a05b-77e3f497b9ab.png">
+  <link rel="shortcut icon" type="image/png" href="https://i.postimg.cc/Pr008Hqk/953b9c32-33e8-4e60-a05b-77e3f497b9ab.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/Pr008Hqk/953b9c32-33e8-4e60-a05b-77e3f497b9ab.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SMI Argentina">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#111111">
+  <link rel="manifest" href='data:application/manifest+json,{"name":"SMI Argentina · Inspección Fotográfica","short_name":"SMI Argentina","start_url":".","display":"standalone","background_color":"#111111","theme_color":"#111111","icons":[{"src":"https://i.postimg.cc/Pr008Hqk/953b9c32-33e8-4e60-a05b-77e3f497b9ab.png","sizes":"192x192","type":"image/png"},{"src":"https://i.postimg.cc/Pr008Hqk/953b9c32-33e8-4e60-a05b-77e3f497b9ab.png","sizes":"512x512","type":"image/png"}]}'>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-slate-100 min-h-screen text-[#111111]">
+
+  <!-- ==================== PANTALLA DE LOGIN ==================== -->
+  <div id="vistaLogin" class="min-h-screen flex items-center justify-center px-4 py-8 bg-gradient-to-b from-[#111111] via-[#1c2340] to-slate-900">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gray-200 overflow-hidden">
+
+      <!-- CABECERA CON LOGO SMI -->
+      <div class="px-6 pt-8 pb-6 bg-white border-b border-gray-100 text-center space-y-3">
+        <div class="mx-auto w-44 h-24 flex items-center justify-center">
+          <img id="logoSmiLogin"
+               src="https://i.postimg.cc/Pr008Hqk/953b9c32-33e8-4e60-a05b-77e3f497b9ab.png"
+               onerror="this.style.display='none'; document.getElementById('logoFallbackLogin').classList.remove('hidden');"
+               alt="SMI Argentina"
+               class="max-h-24 w-auto object-contain">
+          <div id="logoFallbackLogin" class="hidden px-5 py-3 rounded-2xl bg-[#2D2DB5] text-white font-black text-2xl tracking-wider">
+            SMI ARGENTINA
+          </div>
+        </div>
+        <div>
+          <h1 class="text-xl font-black text-[#111111] tracking-tight">Acceso Operativo</h1>
+          <p class="text-xs font-semibold text-gray-500 uppercase tracking-widest mt-0.5">Inspecciones y Certificaciones de Izaje</p>
+        </div>
+      </div>
+
+      <!-- FORMULARIO DE INGRESO -->
+      <form id="formLogin" onsubmit="ejecutarLogin(event)" class="p-6 sm:p-7 space-y-5">
+        <div>
+          <label for="loginUsuario" class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-1.5">Usuario / Email / Legajo</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-4 text-gray-400">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <input type="text" id="loginUsuario" autocomplete="username" required
+                   placeholder="Ingresá tu usuario"
+                   class="w-full min-h-[54px] bg-gray-50 border border-gray-300 pl-11 pr-4 py-3 rounded-2xl text-base text-[#111111] focus:bg-white focus:border-[#2D2DB5] focus:ring-2 focus:ring-[#2D2DB5]/20 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label for="loginClave" class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-1.5">Contraseña</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-4 text-gray-400">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input type="password" id="loginClave" autocomplete="current-password" required
+                   placeholder="Ingresá tu contraseña"
+                   class="w-full min-h-[54px] bg-gray-50 border border-gray-300 pl-11 pr-12 py-3 rounded-2xl text-base text-[#111111] focus:bg-white focus:border-[#2D2DB5] focus:ring-2 focus:ring-[#2D2DB5]/20 outline-none">
+            <button type="button" onclick="toggleVerClave()" aria-label="Mostrar u ocultar contraseña"
+                    class="absolute right-2 w-11 h-11 flex items-center justify-center text-gray-500 hover:text-gray-800 rounded-xl cursor-pointer">
+              <i id="iconoVerClave" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnIngresarLogin"
+                style="background-color: #2D2DB5; color: #ffffff;"
+                class="w-full min-h-[56px] py-4 px-6 rounded-2xl text-base font-black shadow-lg hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2.5 cursor-pointer">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Ingresar al Sistema</span>
+        </button>
+
+        <p class="text-center text-[11px] font-medium text-gray-400 pt-1">
+          SMI Argentina · Soluciones Integrales de Izaje
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APLICACIÓN PRINCIPAL ==================== -->
+  <div id="vistaAppPrincipal" class="hidden pb-12">
+
+    <!-- BARRA SUPERIOR DE SESIÓN + LOGOUT -->
+    <header class="bg-[#111111] text-white border-b border-gray-800 sticky top-0 z-40">
+      <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="bg-white rounded-xl px-2 py-1 flex items-center justify-center flex-shrink-0">
+            <img src="https://i.postimg.cc/Pr008Hqk/953b9c32-33e8-4e60-a05b-77e3f497b9ab.png"
+                 onerror="this.style.display='none';"
+                 alt="SMI"
+                 class="h-7 w-auto object-contain">
+          </div>
+          <div class="min-w-0">
+            <div id="headerNombreUsuario" class="text-sm font-extrabold text-white truncate">Inspector</div>
+            <div id="headerRolUsuario" class="text-[11px] font-semibold text-[#C0C0C8] truncate">SMI Argentina</div>
+          </div>
+        </div>
+
+        <button type="button" onclick="cerrarSesionUsuario()"
+                class="min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 hover:bg-red-700 text-white active:scale-[0.98] transition flex items-center gap-2 flex-shrink-0 cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Salir</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENEDOR DEL FORMULARIO DE INSPECCIÓN -->
+    <div class="max-w-2xl mx-auto px-3 pt-4 sm:px-5 sm:pt-6">
+      <div class="bg-white rounded-3xl shadow-md border border-gray-200 overflow-visible">
+
+        <!-- ENCABEZADO DE MÓDULO -->
+        <div class="px-5 py-4 border-b border-gray-200 bg-slate-50 rounded-t-3xl flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#2D2DB5] text-white flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
+              <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-[#111111] leading-tight">Informe Fotográfico</h2>
+              <p class="text-xs text-gray-600 font-medium">Inspección en campo · PDF + Planilla</p>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl text-xs font-black uppercase bg-[#2D2DB5] text-white flex-shrink-0">MÓVIL</span>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="p-4 sm:p-6 space-y-5">
+
+          <!-- COMBO BUSCADOR DE CLIENTE -->
+          <div class="relative" id="contenedorComboCliente">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="ifCliente" class="block text-sm font-extrabold text-gray-800 uppercase tracking-wide">Cliente / Razón Social *</label>
+              <span id="badgeIdCliente" class="text-xs font-bold text-[#2D2DB5]">ID: —</span>
+            </div>
+
+            <div class="relative flex items-center">
+              <input type="text" id="ifCliente" autocomplete="off"
+                     placeholder="Seleccioná o escribí el cliente..."
+                     onfocus="abrirListaClientes()"
+                     oninput="filtrarListaClientes()"
+                     class="w-full min-h-[54px] bg-white border border-gray-300 pl-4 pr-12 py-3 rounded-2xl text-base text-gray-900 focus:border-[#2D2DB5] focus:ring-2 focus:ring-[#2D2DB5]/15 outline-none">
+              <button type="button" onclick="toggleListaClientes()" aria-label="Desplegar clientes"
+                      class="absolute right-1 w-11 h-11 flex items-center justify-center text-gray-600 hover:text-gray-900 rounded-xl cursor-pointer">
+                <i class="fa-solid fa-caret-down text-lg"></i>
+              </button>
+            </div>
+
+            <div id="dropdownClientes"
+                 class="hidden absolute left-0 right-0 z-50 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-2xl max-h-72 overflow-y-auto divide-y divide-gray-100">
+            </div>
+          </div>
+
+          <!-- COMBO BUSCADOR DE EQUIPO -->
+          <div class="relative" id="contenedorComboEquipo">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="ifReferencia" class="block text-sm font-extrabold text-gray-800 uppercase tracking-wide">Equipo / Referencia *</label>
+              <span id="badgeIdEquipo" class="text-xs font-bold text-emerald-700">ID: —</span>
+            </div>
+
+            <div class="relative flex items-center">
+              <input type="text" id="ifReferencia" autocomplete="off"
+                     placeholder="Seleccioná o escribí el equipo..."
+                     onfocus="abrirListaEquipos()"
+                     oninput="filtrarListaEquipos()"
+                     class="w-full min-h-[54px] bg-white border border-gray-300 pl-4 pr-12 py-3 rounded-2xl text-base text-gray-900 focus:border-[#2D2DB5] focus:ring-2 focus:ring-[#2D2DB5]/15 outline-none">
+              <button type="button" onclick="toggleListaEquipos()" aria-label="Desplegar equipos"
+                      class="absolute right-1 w-11 h-11 flex items-center justify-center text-gray-600 hover:text-gray-900 rounded-xl cursor-pointer">
+                <i class="fa-solid fa-caret-down text-lg"></i>
+              </button>
+            </div>
+
+            <div id="dropdownEquipos"
+                 class="hidden absolute left-0 right-0 z-50 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-2xl max-h-72 overflow-y-auto divide-y divide-gray-100">
+            </div>
+          </div>
+
+          <!-- COTIZACIÓN, FECHA Y REFERENTE -->
+          <div class="space-y-4">
+            <div>
+              <label for="ifNCotizacion" class="block text-sm font-extrabold text-gray-800 uppercase tracking-wide mb-1.5">N° Cotización / Seguimiento *</label>
+              <input type="text" id="ifNCotizacion" placeholder="Ej: 2026-015"
+                     class="w-full min-h-[52px] bg-gray-50 border border-gray-300 px-4 py-3 rounded-2xl text-base text-gray-900 focus:bg-white focus:border-[#2D2DB5] outline-none">
+            </div>
+
+            <div>
+              <label for="ifDia" class="block text-sm font-extrabold text-gray-800 uppercase tracking-wide mb-1.5">Día / Fecha *</label>
+              <input type="text" id="ifDia" placeholder="Ej: 01 de Diciembre del 2026"
+                     class="w-full min-h-[52px] bg-gray-50 border border-gray-300 px-4 py-3 rounded-2xl text-base text-gray-900 focus:bg-white focus:border-[#2D2DB5] outline-none">
+            </div>
+
+            <div>
+              <label for="ifPara" class="block text-sm font-extrabold text-gray-800 uppercase tracking-wide mb-1.5">Para / Referente</label>
+              <input type="text" id="ifPara" placeholder="Destinatario o responsable en planta"
+                     class="w-full min-h-[52px] bg-gray-50 border border-gray-300 px-4 py-3 rounded-2xl text-base text-gray-900 focus:bg-white focus:border-[#2D2DB5] outline-none">
+            </div>
+          </div>
+
+          <!-- BOX DE OBSERVACIONES / DESCRIPCIÓN -->
+          <div>
+            <label for="ifObservaciones" class="block text-sm font-extrabold text-gray-800 uppercase tracking-wide mb-1.5">Observaciones / Descripción</label>
+            <textarea id="ifObservaciones" rows="4"
+                      placeholder="Detalle técnico, hallazgos, estado de componentes o aclaraciones..."
+                      class="w-full bg-gray-50 border border-gray-300 p-4 rounded-2xl text-base text-gray-900 focus:bg-white focus:border-[#2D2DB5] outline-none"></textarea>
+          </div>
+
+          <!-- FOTOGRAFÍAS -->
+          <div class="space-y-3 pt-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-black text-gray-800 uppercase tracking-wide">Fotografías</span>
+              <span id="contadorFotosBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#2D2DB5]/10 text-[#2D2DB5]">0 fotos cargadas</span>
+            </div>
+
+            <div id="listaSlotsFotos" class="space-y-4"></div>
+
+            <button type="button" id="btnAgregarFoto" onclick="agregarSlotFoto()"
+                    class="w-full min-h-[56px] py-3.5 px-5 rounded-2xl text-base font-black border-2 border-dashed border-[#2D2DB5] bg-[#2D2DB5]/5 text-[#2D2DB5] hover:bg-[#2D2DB5]/10 active:scale-[0.99] transition flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-solid fa-plus-circle text-xl"></i>
+              <span>Agregar otra foto</span>
+            </button>
+          </div>
+
+          <!-- BOTONES PRINCIPALES GRANDES -->
+          <div class="pt-4 border-t border-gray-200 space-y-3">
+            <button type="button" id="btnGenerarInformeFoto" onclick="enviarInformeFotografico()"
+                    style="background-color: #2D2DB5; color: #ffffff;"
+                    class="w-full min-h-[58px] py-4 px-6 rounded-2xl text-base sm:text-lg font-black shadow-md hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-3 cursor-pointer">
+              <i class="fa-solid fa-file-pdf text-xl"></i>
+              <span>Generar PDF y Guardar</span>
+            </button>
+
+            <button type="button" onclick="limpiarTodoFormulario()"
+                    class="w-full min-h-[52px] py-3.5 px-5 rounded-2xl text-base font-extrabold text-gray-700 bg-gray-100 hover:bg-gray-200 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Limpiar todo</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_SESION_KEY = 'smi_inspector_sesion_v1';
+    let sesionActual = null;
+
+    let listaClientesMaster = [];
+    let listaEquiposMaster = [];
+    let idClienteSeleccionado = '';
+    let idEquipoSeleccionado = '';
+
+    let slotsFotos = [];
+    let siguienteIdSlot = 1;
+
+    // --- LOGIN / LOGOUT ---
+    function toggleVerClave() {
+      const input = document.getElementById('loginClave');
+      const icon = document.getElementById('iconoVerClave');
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (icon) icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        if (icon) icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function aplicarSesionEnUI(userObj) {
+      sesionActual = userObj;
+      const vistaLogin = document.getElementById('vistaLogin');
+      const vistaApp = document.getElementById('vistaAppPrincipal');
+      const lblNombre = document.getElementById('headerNombreUsuario');
+      const lblRol = document.getElementById('headerRolUsuario');
+
+      if (lblNombre) lblNombre.textContent = userObj.nombre || userObj.usuario || 'Inspector';
+      if (lblRol) lblRol.textContent = userObj.rol || 'SMI Argentina';
+
+      if (vistaLogin) vistaLogin.classList.add('hidden');
+      if (vistaApp) vistaApp.classList.remove('hidden');
+
+      cargarCatalogosDesdeSheet();
+    }
+
+    function ejecutarLogin(event) {
+      if (event) event.preventDefault();
+      const usuario = (document.getElementById('loginUsuario').value || '').trim();
+      const clave = (document.getElementById('loginClave').value || '').trim();
+
+      if (!usuario || !clave) {
+        Swal.fire('Datos incompletos', 'Ingresá usuario y contraseña.', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btnIngresarLogin');
+      const htmlOriginal = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Verificando...</span>';
+      }
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = htmlOriginal;
+          }
+          if (!res || !res.ok) {
+            Swal.fire('Acceso denegado', (res && res.mensaje) || 'Credenciales inválidas.', 'error');
+            return;
+          }
+
+          try {
+            localStorage.setItem(STORAGE_SESION_KEY, JSON.stringify(res.usuario));
+          } catch (e) {}
+
+          document.getElementById('loginClave').value = '';
+          aplicarSesionEnUI(res.usuario);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = htmlOriginal;
+          }
+          Swal.fire('Error de conexión', (err && err.message) || 'No se pudo validar el usuario.', 'error');
+        })
+        .validarLoginUsuario({ usuario: usuario, clave: clave });
+    }
+
+    function cerrarSesionUsuario() {
+      Swal.fire({
+        title: '¿Cerrar sesión?',
+        text: 'Vas a salir de la sesión actual en este dispositivo.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#dc2626',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: 'Sí, salir',
+        cancelButtonText: 'Cancelar'
+      }).then(function(result) {
+        if (!result.isConfirmed) return;
+        sesionActual = null;
+        try {
+          localStorage.removeItem(STORAGE_SESION_KEY);
+        } catch (e) {}
+
+        cerrarDropdowns();
+        const vistaApp = document.getElementById('vistaAppPrincipal');
+        const vistaLogin = document.getElementById('vistaLogin');
+        if (vistaApp) vistaApp.classList.add('hidden');
+        if (vistaLogin) vistaLogin.classList.remove('hidden');
+      });
+    }
+
+    // --- UTILIDADES ---
+    function normalizarTexto(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function formatearFechaHoyLarga() {
+      const hoy = new Date();
+      const meses = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+      const dia = String(hoy.getDate()).padStart(2, '0');
+      return dia + ' de ' + meses[hoy.getMonth()] + ' del ' + hoy.getFullYear();
+    }
+
+    function actualizarBadgesId() {
+      const bCli = document.getElementById('badgeIdCliente');
+      const bEq = document.getElementById('badgeIdEquipo');
+      if (bCli) bCli.textContent = 'ID: ' + (idClienteSeleccionado || '—');
+      if (bEq) bEq.textContent = 'ID: ' + (idEquipoSeleccionado || '—');
+    }
+
+    // --- COMBO CLIENTES ---
+    function renderDropdownClientes(items) {
+      const dd = document.getElementById('dropdownClientes');
+      if (!dd) return;
+      dd.innerHTML = '';
+
+      if (!items.length) {
+        const vacio = document.createElement('div');
+        vacio.className = 'px-4 py-3.5 text-sm text-gray-500';
+        vacio.textContent = listaClientesMaster.length
+          ? 'Sin coincidencias en la lista (podés usar el texto que escribiste).'
+          : 'Cargando clientes...';
+        dd.appendChild(vacio);
+        return;
+      }
+
+      items.forEach(function(cli) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3.5 hover:bg-blue-50 active:bg-blue-100 transition flex items-center justify-between gap-2 cursor-pointer';
+
+        const spanNombre = document.createElement('span');
+        spanNombre.className = 'text-sm sm:text-base font-bold text-gray-900 uppercase';
+        spanNombre.textContent = cli.nombre;
+        btn.appendChild(spanNombre);
+
+        if (cli.id) {
+          const spanId = document.createElement('span');
+          spanId.className = 'text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 flex-shrink-0';
+          spanId.textContent = cli.id;
+          btn.appendChild(spanId);
+        }
+
+        btn.onclick = function() {
+          seleccionarCliente(cli);
+        };
+        dd.appendChild(btn);
+      });
+    }
+
+    function seleccionarCliente(cli) {
+      const input = document.getElementById('ifCliente');
+      if (input) input.value = cli.nombre;
+      idClienteSeleccionado = cli.id || '';
+      actualizarBadgesId();
+
+      const inputPara = document.getElementById('ifPara');
+      if (inputPara && !inputPara.value.trim() && cli.contacto) {
+        inputPara.value = cli.contacto;
+      }
+
+      cerrarDropdowns();
+    }
+
+    function abrirListaClientes() {
+      cerrarDropdowns();
+      filtrarListaClientes();
+      const dd = document.getElementById('dropdownClientes');
+      if (dd) dd.classList.remove('hidden');
+    }
+
+    function toggleListaClientes() {
+      const dd = document.getElementById('dropdownClientes');
+      if (!dd) return;
+      if (dd.classList.contains('hidden')) {
+        abrirListaClientes();
+      } else {
+        dd.classList.add('hidden');
+      }
+    }
+
+    function filtrarListaClientes() {
+      const input = document.getElementById('ifCliente');
+      const q = normalizarTexto(input ? input.value : '');
+
+      const coincidenciaExacta = listaClientesMaster.find(function(c) {
+        return normalizarTexto(c.nombre) === q;
+      });
+      idClienteSeleccionado = coincidenciaExacta ? (coincidenciaExacta.id || '') : '';
+      actualizarBadgesId();
+
+      const filtrados = !q
+        ? listaClientesMaster
+        : listaClientesMaster.filter(function(c) {
+            return normalizarTexto(c.textoBusqueda).indexOf(q) !== -1;
+          });
+
+      renderDropdownClientes(filtrados);
+      const dd = document.getElementById('dropdownClientes');
+      if (dd) dd.classList.remove('hidden');
+    }
+
+    // --- COMBO EQUIPOS ---
+    function renderDropdownEquipos(items) {
+      const dd = document.getElementById('dropdownEquipos');
+      if (!dd) return;
+      dd.innerHTML = '';
+
+      if (!items.length) {
+        const vacio = document.createElement('div');
+        vacio.className = 'px-4 py-3.5 text-sm text-gray-500';
+        vacio.textContent = listaEquiposMaster.length
+          ? 'Sin coincidencias en la lista (podés usar el equipo que escribiste).'
+          : 'Cargando equipos...';
+        dd.appendChild(vacio);
+        return;
+      }
+
+      items.forEach(function(eq) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3.5 hover:bg-emerald-50 active:bg-emerald-100 transition flex items-center justify-between gap-2 cursor-pointer';
+
+        const bloqueTexto = document.createElement('div');
+        bloqueTexto.className = 'min-w-0';
+
+        const spanNombre = document.createElement('div');
+        spanNombre.className = 'text-sm sm:text-base font-bold text-gray-900 uppercase truncate';
+        spanNombre.textContent = eq.nombre;
+        bloqueTexto.appendChild(spanNombre);
+
+        if (eq.clienteRef) {
+          const spanCli = document.createElement('div');
+          spanCli.className = 'text-xs text-gray-500 truncate';
+          spanCli.textContent = 'Cliente: ' + eq.clienteRef;
+          bloqueTexto.appendChild(spanCli);
+        }
+
+        btn.appendChild(bloqueTexto);
+
+        if (eq.id) {
+          const spanId = document.createElement('span');
+          spanId.className = 'text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 flex-shrink-0';
+          spanId.textContent = eq.id;
+          btn.appendChild(spanId);
+        }
+
+        btn.onclick = function() {
+          seleccionarEquipo(eq);
+        };
+        dd.appendChild(btn);
+      });
+    }
+
+    function seleccionarEquipo(eq) {
+      const input = document.getElementById('ifReferencia');
+      if (input) input.value = eq.nombre;
+      idEquipoSeleccionado = eq.id || '';
+      actualizarBadgesId();
+
+      const inputCliente = document.getElementById('ifCliente');
+      if (inputCliente && !inputCliente.value.trim() && eq.clienteRef) {
+        const qCli = normalizarTexto(eq.clienteRef);
+        const cliMatch = listaClientesMaster.find(function(c) {
+          return normalizarTexto(c.id) === qCli || normalizarTexto(c.nombre) === qCli || normalizarTexto(c.textoBusqueda).indexOf(qCli) !== -1;
+        });
+        if (cliMatch) {
+          seleccionarCliente(cliMatch);
+        } else {
+          inputCliente.value = eq.clienteRef;
+        }
+      }
+
+      cerrarDropdowns();
+    }
+
+    function abrirListaEquipos() {
+      cerrarDropdowns();
+      filtrarListaEquipos();
+      const dd = document.getElementById('dropdownEquipos');
+      if (dd) dd.classList.remove('hidden');
+    }
+
+    function toggleListaEquipos() {
+      const dd = document.getElementById('dropdownEquipos');
+      if (!dd) return;
+      if (dd.classList.contains('hidden')) {
+        abrirListaEquipos();
+      } else {
+        dd.classList.add('hidden');
+      }
+    }
+
+    function filtrarListaEquipos() {
+      const input = document.getElementById('ifReferencia');
+      const q = normalizarTexto(input ? input.value : '');
+
+      const coincidenciaExacta = listaEquiposMaster.find(function(e) {
+        return normalizarTexto(e.nombre) === q;
+      });
+      idEquipoSeleccionado = coincidenciaExacta ? (coincidenciaExacta.id || '') : '';
+      actualizarBadgesId();
+
+      const clienteActual = normalizarTexto(document.getElementById('ifCliente')?.value || '');
+      const idCliActual = normalizarTexto(idClienteSeleccionado);
+
+      let baseEquipos = listaEquiposMaster;
+      if (clienteActual || idCliActual) {
+        const delCliente = listaEquiposMaster.filter(function(e) {
+          const ref = normalizarTexto(e.clienteRef);
+          if (!ref) return false;
+          return (idCliActual && ref === idCliActual) || (clienteActual && ref.indexOf(clienteActual) !== -1);
+        });
+        if (delCliente.length > 0) {
+          baseEquipos = delCliente;
+        }
+      }
+
+      const filtrados = !q
+        ? baseEquipos
+        : listaEquiposMaster.filter(function(e) {
+            return normalizarTexto(e.textoBusqueda).indexOf(q) !== -1;
+          });
+
+      renderDropdownEquipos(filtrados);
+      const dd = document.getElementById('dropdownEquipos');
+      if (dd) dd.classList.remove('hidden');
+    }
+
+    function cerrarDropdowns() {
+      const ddCli = document.getElementById('dropdownClientes');
+      const ddEq = document.getElementById('dropdownEquipos');
+      if (ddCli) ddCli.classList.add('hidden');
+      if (ddEq) ddEq.classList.add('hidden');
+    }
+
+    document.addEventListener('click', function(e) {
+      const cCli = document.getElementById('contenedorComboCliente');
+      const cEq = document.getElementById('contenedorComboEquipo');
+      if (cCli && !cCli.contains(e.target) && cEq && !cEq.contains(e.target)) {
+        cerrarDropdowns();
+      }
+    });
+
+    function cargarCatalogosDesdeSheet() {
+      google.script.run
+        .withSuccessHandler(function(data) {
+          if (!data) return;
+          listaClientesMaster = Array.isArray(data.clientes) ? data.clientes : [];
+          listaEquiposMaster = Array.isArray(data.equipos) ? data.equipos : [];
+        })
+        .obtenerCatalogosClientesYEquipos();
+    }
+
+    // --- FOTOS ---
+    function actualizarContadorFotos() {
+      const badge = document.getElementById('contadorFotosBadge');
+      if (!badge) return;
+      const total = slotsFotos.filter(function(s) { return s.foto && s.foto.base64; }).length;
+      badge.textContent = total + (total === 1 ? ' foto cargada' : ' fotos cargadas');
+    }
+
+    function renderizarSlotsFotos() {
+      const contenedor = document.getElementById('listaSlotsFotos');
+      if (!contenedor) return;
+      contenedor.innerHTML = '';
+
+      slotsFotos.forEach(function(slot, index) {
+        const nro = index + 1;
+        const card = document.createElement('div');
+        card.id = 'cardFoto_' + slot.id;
+        card.className = 'bg-gray-50 border-2 border-dashed border-gray-300 rounded-2xl p-4 space-y-3';
+
+        card.addEventListener('dragover', function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          card.classList.add('border-[#2D2DB5]', 'bg-blue-50/60');
+        });
+        card.addEventListener('dragleave', function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          card.classList.remove('border-[#2D2DB5]', 'bg-blue-50/60');
+        });
+        card.addEventListener('drop', function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          card.classList.remove('border-[#2D2DB5]', 'bg-blue-50/60');
+          const files = ev.dataTransfer && ev.dataTransfer.files;
+          if (files && files.length) {
+            procesarArchivoFoto(slot.id, files[0]);
+          }
+        });
+
+        const cabecera = document.createElement('div');
+        cabecera.className = 'flex items-center justify-between gap-2 flex-wrap';
+
+        const titulo = document.createElement('span');
+        titulo.className = 'text-sm font-black text-gray-800 uppercase';
+        titulo.textContent = 'Foto ' + nro + (nro <= 4 ? ' ({{FOTO ' + nro + '}})' : ' (Extra)');
+        cabecera.appendChild(titulo);
+
+        const grupoBotones = document.createElement('div');
+        grupoBotones.className = 'flex items-center gap-2';
+
+        if (slot.foto && slot.foto.base64) {
+          const btnQuitarFoto = document.createElement('button');
+          btnQuitarFoto.type = 'button';
+          btnQuitarFoto.className = 'min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer flex items-center gap-1.5';
+          btnQuitarFoto.innerHTML = '<i class="fa-solid fa-trash-can"></i><span>Quitar foto</span>';
+          btnQuitarFoto.onclick = function() { limpiarSoloFoto(slot.id); };
+          grupoBotones.appendChild(btnQuitarFoto);
+        }
+
+        if (slotsFotos.length > 1) {
+          const btnEliminarTarjeta = document.createElement('button');
+          btnEliminarTarjeta.type = 'button';
+          btnEliminarTarjeta.className = 'min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-100 text-red-800 hover:bg-red-200 cursor-pointer flex items-center gap-1.5';
+          btnEliminarTarjeta.innerHTML = '<i class="fa-solid fa-xmark"></i><span>Eliminar</span>';
+          btnEliminarTarjeta.onclick = function() { eliminarTarjetaFoto(slot.id); };
+          grupoBotones.appendChild(btnEliminarTarjeta);
+        }
+
+        cabecera.appendChild(grupoBotones);
+        card.appendChild(cabecera);
+
+        const inputFile = document.createElement('input');
+        inputFile.type = 'file';
+        inputFile.accept = 'image/*';
+        inputFile.className = 'block w-full text-sm text-gray-700 file:mr-3 file:min-h-[46px] file:px-4 file:py-2 file:rounded-xl file:border-0 file:text-sm file:font-extrabold file:bg-[#2D2DB5] file:text-white hover:file:opacity-95 cursor-pointer';
+        inputFile.onchange = function(e) {
+          const f = e.target.files && e.target.files[0];
+          if (f) procesarArchivoFoto(slot.id, f);
+        };
+        card.appendChild(inputFile);
+
+        if (slot.foto && slot.foto.base64) {
+          const img = document.createElement('img');
+          img.src = slot.foto.base64;
+          img.alt = 'Vista previa Foto ' + nro;
+          img.className = 'w-full h-48 object-cover rounded-2xl border border-gray-300 bg-white';
+          card.appendChild(img);
+        }
+
+        contenedor.appendChild(card);
+      });
+
+      actualizarContadorFotos();
+    }
+
+    function agregarSlotFoto() {
+      slotsFotos.push({ id: siguienteIdSlot++, foto: null });
+      renderizarSlotsFotos();
+    }
+
+    function limpiarSoloFoto(slotId) {
+      const slot = slotsFotos.find(function(s) { return s.id === slotId; });
+      if (!slot) return;
+      slot.foto = null;
+      renderizarSlotsFotos();
+    }
+
+    function eliminarTarjetaFoto(slotId) {
+      if (slotsFotos.length <= 1) {
+        limpiarSoloFoto(slotId);
+        return;
+      }
+      slotsFotos = slotsFotos.filter(function(s) { return s.id !== slotId; });
+      renderizarSlotsFotos();
+    }
+
+    function procesarArchivoFoto(slotId, file) {
+      if (!file.type || !file.type.startsWith('image/')) {
+        Swal.fire('Archivo no válido', 'Seleccioná o arrastrá una imagen (JPG, PNG, etc.).', 'warning');
+        return;
+      }
+      const slot = slotsFotos.find(function(s) { return s.id === slotId; });
+      if (!slot) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        slot.foto = {
+          base64: e.target.result,
+          nombre: file.name,
+          mimeType: file.type || 'image/jpeg'
+        };
+        renderizarSlotsFotos();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function limpiarTodoFormulario() {
+      ['ifNCotizacion', 'ifCliente', 'ifPara', 'ifReferencia', 'ifObservaciones'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      idClienteSeleccionado = '';
+      idEquipoSeleccionado = '';
+      actualizarBadgesId();
+
+      const inputDia = document.getElementById('ifDia');
+      if (inputDia) inputDia.value = formatearFechaHoyLarga();
+
+      slotsFotos = [
+        { id: 1, foto: null },
+        { id: 2, foto: null },
+        { id: 3, foto: null },
+        { id: 4, foto: null }
+      ];
+      siguienteIdSlot = 5;
+      renderizarSlotsFotos();
+    }
+
+    function enviarInformeFotografico() {
+      const nCotizacion = (document.getElementById('ifNCotizacion').value || '').trim();
+      const dia = (document.getElementById('ifDia').value || '').trim();
+      const cliente = (document.getElementById('ifCliente').value || '').trim();
+      const para = (document.getElementById('ifPara').value || '').trim();
+      const referencia = (document.getElementById('ifReferencia').value || '').trim();
+      const observaciones = (document.getElementById('ifObservaciones').value || '').trim();
+
+      if (!nCotizacion || !cliente || !referencia) {
+        Swal.fire('Campos requeridos', 'Completá N° Cotización, Cliente y Equipo/Referencia.', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenerarInformeFoto');
+      const htmlOriginal = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Generando PDF...</span>';
+      }
+
+      const payload = {
+        nCotizacion: nCotizacion,
+        dia: dia,
+        idCliente: idClienteSeleccionado,
+        cliente: cliente,
+        para: para,
+        idEquipo: idEquipoSeleccionado,
+        referencia: referencia,
+        observaciones: observaciones,
+        inspector: (sesionActual && (sesionActual.nombre || sesionActual.usuario)) || '',
+        fotos: slotsFotos.map(function(s) { return s.foto; })
+      };
+
+      google.script.run
+        .withSuccessHandler(function(url) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = htmlOriginal;
+          }
+          limpiarTodoFormulario();
+
+          if (url) {
+            window.open(url, '_blank');
+          }
+
+          Swal.fire({
+            title: 'Informe listo y guardado',
+            html: '<p class="text-sm text-gray-600 mb-3">Se generó el PDF y se registró en <b>TABLA DE INSPECCIONES</b>.</p>' +
+                  '<a href="' + url + '" target="_blank" style="background-color: #2D2DB5; color: #ffffff;" ' +
+                  'class="inline-block px-5 py-3 rounded-xl text-sm font-bold">Abrir PDF</a>',
+            icon: 'success',
+            confirmButtonColor: '#2D2DB5',
+            confirmButtonText: 'Listo'
+          });
+        })
+        .withFailureHandler(function(err) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = htmlOriginal;
+          }
+          Swal.fire('Error', (err && err.message) || 'No se pudo generar el informe fotográfico.', 'error');
+        })
+        .generarInformeFotografico(payload);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputDia = document.getElementById('ifDia');
+      if (inputDia && !inputDia.value) {
+        inputDia.value = formatearFechaHoyLarga();
+      }
+      actualizarBadgesId();
+      slotsFotos = [
+        { id: 1, foto: null },
+        { id: 2, foto: null },
+        { id: 3, foto: null },
+        { id: 4, foto: null }
+      ];
+      siguienteIdSlot = 5;
+      renderizarSlotsFotos();
+
+      // Restaura sesión si el inspector ya estaba logueado en el teléfono
+      try {
+        const guardada = localStorage.getItem(STORAGE_SESION_KEY);
+        if (guardada) {
+          const userParsed = JSON.parse(guardada);
+          if (userParsed && userParsed.usuario) {
+            aplicarSesionEnUI(userParsed);
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
